@@ -111,7 +111,7 @@ jobs:
         id: buildStep
         # Exit code 101 is recoverable and handled by the retry step below, so don't fail the job yet
         continue-on-error: true
-        uses: game-ci/unity-builder@v5
+        uses: game-ci/unity-builder@v6
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
@@ -128,7 +128,7 @@ jobs:
       # Library/Bee is warm afterwards, which collapses the run chain, so a second build succeeds.
       - name: Retry build after Bee buildprogram run limit
         if: steps.buildStep.outputs.engineExitCode == '101'
-        uses: game-ci/unity-builder@v5
+        uses: game-ci/unity-builder@v6
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
