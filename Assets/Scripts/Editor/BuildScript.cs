@@ -40,7 +40,9 @@ namespace UnityBuilderAction
 		"speed";
 #endif
 		private static readonly string  CodeOptimizationSize =
-#if UNITY_2022_3_OR_NEWER
+#if UNITY_6000_6_OR_NEWER
+		CodeOptimizationWebGL.DiskSizeMaxLTO.ToString();
+#elif UNITY_2022_3_OR_NEWER
 		CodeOptimizationWebGL.DiskSizeLTO.ToString();
 #else
 		"size";
