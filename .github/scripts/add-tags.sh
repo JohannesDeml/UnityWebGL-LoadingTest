@@ -4,13 +4,15 @@
 # sh add-tags.sh "6000.0.0f1" -> Creates tags for non-urp version
 # sh add-tags.sh "6000.0.0f1" "true" -> Creates tags for urp version
 # sh add-tags.sh "6000.0.0f1" "true" "10" -> Creates tags for urp version with 10 second delay between pushes
+# sh add-tags.sh "6000.0.0f1" "true" "10" "abc123" -> Same as above, but tags commit abc123 instead of HEAD
 
 # Input parameters
 UNITY_VERSION=$1
 IS_URP=${2:-"false"}
 DELAY_TAGS=${3:-"0"}
+TARGET_COMMIT=${4:-"HEAD"}
 
-echo "Running add_tags.sh with UNITY_VERSION: $UNITY_VERSION, IS_URP: $IS_URP, DELAY_TAGS: $DELAY_TAGS seconds"
+echo "Running add_tags.sh with UNITY_VERSION: $UNITY_VERSION, IS_URP: $IS_URP, DELAY_TAGS: $DELAY_TAGS seconds, TARGET_COMMIT: $TARGET_COMMIT"
 
 # Extract the value before the first dot as an integer
 MAJOR_VERSION=$(echo $UNITY_VERSION | cut -d. -f1)
@@ -47,7 +49,7 @@ for i in "${!TAGS[@]}"; do
   echo "Creating and pushing tag: $TAG"
 
   # Create the tag
-  git tag -a -f "$TAG" -m "[Automated workflow] Created by upgrade-unity"
+  git tag -a -f "$TAG" -m "[Automated workflow] Created by upgrade-unity" "$TARGET_COMMIT"
 
   # Push the tag
   git push origin -f "$TAG"
