@@ -165,6 +165,7 @@ jobs:
           buildName: ${{ steps.upgrade_name.outputs.NAME }}
           allowDirtyBuild: true
           manualExit: true
+          containerRegistryImageVersion: 4
 
       - name: Check Disk Space After Build
         if: ${{ !inputs.tagsOnly }}

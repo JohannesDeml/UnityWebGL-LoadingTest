@@ -122,6 +122,7 @@ jobs:
           targetPlatform: WebGL
           versioning: None
           buildName: ${{ needs.variables.outputs.BUILD_NAME }}
+          containerRegistryImageVersion: 4
 
       # Unity's Bee backend caps buildprogram planning runs at 6, but a cold WebGL minsize build
       # needs 7, so the first attempt dies one node short of finishing (BuildScript exits with 101).
@@ -139,6 +140,7 @@ jobs:
           targetPlatform: WebGL
           versioning: None
           buildName: ${{ needs.variables.outputs.BUILD_NAME }}
+          containerRegistryImageVersion: 4
 
       # Any other failure is not worth a second 15 minute build, so fail the job here
       - name: Fail on unrecoverable build error
