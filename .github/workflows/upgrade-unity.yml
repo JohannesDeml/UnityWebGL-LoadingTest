@@ -152,7 +152,7 @@ jobs:
 
       - name: Build project
         if: ${{ !inputs.tagsOnly }}
-        uses: game-ci/unity-builder@v5
+        uses: game-ci/unity-builder@v6
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
@@ -165,6 +165,7 @@ jobs:
           buildName: ${{ steps.upgrade_name.outputs.NAME }}
           allowDirtyBuild: true
           manualExit: true
+          containerRegistryImageVersion: 4
 
       - name: Check Disk Space After Build
         if: ${{ !inputs.tagsOnly }}
@@ -185,7 +186,7 @@ jobs:
       - name: Render template
         if: ${{ !inputs.tagsOnly }}
         id: template
-        uses: chuhlomin/render-template@v1.9
+        uses: chuhlomin/render-template@v1.13
         with:
           template: .github/templates/upgrade-unity-pr-body.md
           vars: |
@@ -193,7 +194,7 @@ jobs:
 
       - name: Create Pull Request
         if: ${{ !inputs.tagsOnly }}
-        uses: peter-evans/create-pull-request@v4
+        uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ secrets.PR_GITHUB_TOKEN }}
           commit-message: "[Automated workflow] upgrade-unity from ${{steps.last_unity_version.outputs.NAME}} to ${{ inputs.unityVersion }}"
