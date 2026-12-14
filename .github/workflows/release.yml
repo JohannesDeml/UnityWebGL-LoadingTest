@@ -111,7 +111,7 @@ jobs:
         id: buildStep
         # Exit code 101 is recoverable and handled by the retry step below, so don't fail the job yet
         continue-on-error: true
-        uses: game-ci/unity-builder@v5
+        uses: game-ci/unity-builder@v6
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
@@ -122,13 +122,14 @@ jobs:
           targetPlatform: WebGL
           versioning: None
           buildName: ${{ needs.variables.outputs.BUILD_NAME }}
+          containerRegistryImageVersion: 4
 
       # Unity's Bee backend caps buildprogram planning runs at 6, but a cold WebGL minsize build
       # needs 7, so the first attempt dies one node short of finishing (BuildScript exits with 101).
       # Library/Bee is warm afterwards, which collapses the run chain, so a second build succeeds.
       - name: Retry build after Bee buildprogram run limit
         if: steps.buildStep.outputs.engineExitCode == '101'
-        uses: game-ci/unity-builder@v5
+        uses: game-ci/unity-builder@v6
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
@@ -139,6 +140,7 @@ jobs:
           targetPlatform: WebGL
           versioning: None
           buildName: ${{ needs.variables.outputs.BUILD_NAME }}
+          containerRegistryImageVersion: 4
 
       # Any other failure is not worth a second 15 minute build, so fail the job here
       - name: Fail on unrecoverable build error
