@@ -71,6 +71,7 @@ MonoBehaviour:
       - rid: 7043230734464581632
       - rid: 7043230734464581633
       - rid: 7043230734464581634
+      - rid: 8014906841504940032
     m_RuntimeSettings:
       m_List: []
   m_AssetVersion: 11
@@ -482,3 +483,7 @@ MonoBehaviour:
       type: {class: UniversalRenderPipelineEditorAssets, ns: UnityEngine.Rendering.Universal, asm: Unity.RenderPipelines.Universal.Runtime}
       data:
         m_DefaultSettingsVolumeProfile: {fileID: 11400000, guid: eda47df5b85f4f249abf7abd73db2cb2, type: 2}
+    - rid: 8014906841504940032
+      type: {class: AlphaUpscaler/RuntimeResources, ns: UnityEngine.Rendering, asm: Unity.RenderPipelines.Core.Runtime}
+      data:
+        m_AlphaUpscaleCS: {fileID: 7200000, guid: f10c23179af641eea368ee165b2e97cf, type: 3}
