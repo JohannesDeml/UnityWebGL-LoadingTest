@@ -193,6 +193,7 @@ jobs:
             unityversion: ${{ steps.upgrade_name.outputs.NAME }}
 
       - name: Create Pull Request
+        id: cpr
         if: ${{ !inputs.tagsOnly }}
         uses: peter-evans/create-pull-request@v8
         with:
@@ -213,9 +214,13 @@ jobs:
             IS_URP=true
           fi
 
+          TARGET_COMMIT=${PR_HEAD_SHA:-HEAD}
+          echo "Tagging commit: $(git rev-parse "$TARGET_COMMIT")"
+
           # Run add tags script with delay parameter
-          ./.github/scripts/add-tags.sh "$UNITY_VERSION" "$IS_URP" "$DELAY_TAGS"
+          ./.github/scripts/add-tags.sh "$UNITY_VERSION" "$IS_URP" "$DELAY_TAGS" "$TARGET_COMMIT"
         env:
           UNITY_VERSION: ${{ inputs.unityVersion }}
           DELAY_TAGS: ${{ inputs.delayTags }}
+          PR_HEAD_SHA: ${{ steps.cpr.outputs.pull-request-head-sha }}
 
