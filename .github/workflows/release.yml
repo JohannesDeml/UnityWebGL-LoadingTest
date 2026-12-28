@@ -17,7 +17,7 @@ jobs:
       TAG: ${{ steps.set_tag.outputs.VERSION }}
       BUILD_NAME: ${{ steps.set_build_name.outputs.VERSION }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           sparse-checkout: |
             ProjectSettings/ProjectVersion.txt
@@ -57,7 +57,7 @@ jobs:
         run: echo "Github tag '${{ needs.variables.outputs.TAG }}' has to start with unity version '${{ needs.variables.outputs.UNITY_VERSION }}'"
 
       - name: Version match ✔
-        if: startsWith(${{ needs.variables.outputs.TAG }}, {{ needs.variables.outputs.UNITY_VERSION }}
+        if: ${{ startsWith(needs.variables.outputs.TAG, needs.variables.outputs.UNITY_VERSION) }}
         run: echo "Versions are matching 🥳"
 
       - name: Version missmatch ❌
@@ -74,7 +74,7 @@ jobs:
     needs: [ variables ]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           lfs: true
 
@@ -93,7 +93,7 @@ jobs:
       # Unity 2020 cache is not compatible with older versions
       - name: Unity Library Cache 2020 or higher
         if: ${{ !startsWith(needs.variables.outputs.UNITY_VERSION, '201') }}
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: Library
           key: Library-202x-WebGL
@@ -101,7 +101,7 @@ jobs:
 
       - name: Unity Library Cache 2019 or lower
         if: ${{ startsWith(needs.variables.outputs.UNITY_VERSION, '201') }}
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: Library
           key: Library-201x-WebGL
@@ -111,7 +111,7 @@ jobs:
         id: buildStep
         # Exit code 101 is recoverable and handled by the retry step below, so don't fail the job yet
         continue-on-error: true
-        uses: game-ci/unity-builder@v4
+        uses: game-ci/unity-builder@v6
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
@@ -122,13 +122,14 @@ jobs:
           targetPlatform: WebGL
           versioning: None
           buildName: ${{ needs.variables.outputs.BUILD_NAME }}
+          containerRegistryImageVersion: 4
 
       # Unity's Bee backend caps buildprogram planning runs at 6, but a cold WebGL minsize build
       # needs 7, so the first attempt dies one node short of finishing (BuildScript exits with 101).
       # Library/Bee is warm afterwards, which collapses the run chain, so a second build succeeds.
       - name: Retry build after Bee buildprogram run limit
         if: steps.buildStep.outputs.engineExitCode == '101'
-        uses: game-ci/unity-builder@v4
+        uses: game-ci/unity-builder@v6
         env:
           UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
           UNITY_EMAIL: ${{ secrets.UNITY_EMAIL }}
@@ -139,6 +140,7 @@ jobs:
           targetPlatform: WebGL
           versioning: None
           buildName: ${{ needs.variables.outputs.BUILD_NAME }}
+          containerRegistryImageVersion: 4
 
       # Any other failure is not worth a second 15 minute build, so fail the job here
       - name: Fail on unrecoverable build error
@@ -158,7 +160,7 @@ jobs:
             echo "::warning::Low disk space! Less than 1GB remaining."
           fi
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ needs.variables.outputs.BUILD_NAME }}
           path: build/WebGL
@@ -171,7 +173,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Create Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           body: |
             ## Changes
@@ -185,24 +187,71 @@ jobs:
           draft: true
 
 
-  deployOnServer:
-    name: Deploy on server 🚀
+  benchmark:
+    name: Measure loading time ⏱
     needs: [ variables, buildProject ]
-    # Guarded by username, you will need to remove or replace the line for your fork
-    if: ${{ github.repository_owner == 'JohannesDeml' }}
+    # The tracker needs the info panel of the Develop template, which minsize builds don't have
+    if: ${{ !contains(needs.variables.outputs.TAG, 'minsize') && !contains(needs.variables.outputs.TAG, 'debug') && (contains(needs.variables.outputs.TAG, 'webgl2') || contains(needs.variables.outputs.TAG, 'webgpu')) }}
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: ${{ needs.variables.outputs.BUILD_NAME }}
           path: build
+
+      - name: Run loading tracker
+        id: tracker
+        uses: JohannesDeml/SeleniumLoadingTracker@main
+        with:
+          title: ${{ needs.variables.outputs.TAG }}
+          artifact-path: build/${{ needs.variables.outputs.BUILD_NAME }}
+          graphics-api: ${{ contains(needs.variables.outputs.TAG, 'webgl2') && 'webgl2' || 'webgpu' }}
+          measurement-runs: 20
+
+      - name: Add build information to results
+        run: |
+          jq --arg tag "$TAG" --arg unityVersion "$UNITY_VERSION" --arg commit "$GITHUB_SHA" \
+            '{Tag: $tag, UnityVersion: $unityVersion, Commit: $commit} + .' "$RESULTS_PATH" > "$RUNNER_TEMP/benchmark-results.json"
+        env:
+          TAG: ${{ needs.variables.outputs.TAG }}
+          UNITY_VERSION: ${{ needs.variables.outputs.UNITY_VERSION }}
+          RESULTS_PATH: ${{ steps.tracker.outputs.results-path }}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: benchmark-${{ needs.variables.outputs.BUILD_NAME }}
+          path: ${{ runner.temp }}/benchmark-results.json
+          if-no-files-found: error
+
+  deployOnServer:
+    name: Deploy on server 🚀
+    needs: [ variables, buildProject, benchmark ]
+    # Deploy even if the benchmark failed or was skipped
+    # Guarded by username, you will need to remove or replace the line for your fork
+    if: ${{ !cancelled() && needs.buildProject.result == 'success' && github.repository_owner == 'JohannesDeml' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.variables.outputs.BUILD_NAME }}
+          path: build
+
+      - name: Add benchmark results to metadata
+        if: ${{ needs.benchmark.result == 'success' }}
+        # Missing results should never block the deployment
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: benchmark-${{ needs.variables.outputs.BUILD_NAME }}
+          path: build/${{ needs.variables.outputs.BUILD_NAME }}/metadata
 
       - name: Display structure of root files
         run: ls -R
         working-directory: build/${{ needs.variables.outputs.BUILD_NAME }}
 
       - name: Deploy ⤴
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USER }}
