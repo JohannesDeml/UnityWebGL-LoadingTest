@@ -30,45 +30,44 @@
 | --------- | :----------------------------------------------------------: | :----------------------------------------------------------: |
 | **URP**   |   ![URP Build Sizes](./Documentation/urp-build-sizes.png)    | ![URP Startup Times](./Documentation/urp-startup-times.png)  |
 | **BiRP**  | ![Built-in Render Pipeline Build Sizes](./Documentation/built-in-render-pipeline-build-sizes.png) | ![Built-in Render Pipeline Startup Times*](./Documentation/built-in-render-pipeline-startup-times.png) |
-| **Notes** | The builds all use brotli compression and exclude non-build data (excluding e.g. metadata from `LastBuild.buildreport`). | * Startup times are measured locally on a MacBook M1 in a warmed up state, [see measurements repo](https://github.com/JohannesDeml/SeleniumLoadingTracker#benchmark-all-unity-builds). Only showing times for Unity >=6.0, since older builds show a splash screen resulting in an unfair comparison |
-
+| **Notes** | The builds all use brotli compression and exclude non-build data (excluding e.g. metadata from `LastBuild.buildreport`). | * Startup times are measured locally on a MacBook M1 for the Awake call in a warmed up state, [see measurements repo](https://github.com/JohannesDeml/SeleniumLoadingTracker#benchmark-all-unity-builds). |
 
 
 ### Built-in Renderpipeline WebGL2
 
-Version | Size | Startup time | Link
+Version | Size | Awake time | Link
 --- | --- | --- | ---
-6000.7.1f1 | 3.90 MB | 115 ms | https://deml.io/experiments/unity-webgl/6000.7.1f1-webgl2
-6000.6.12f1 | 3.75 MB | 116 ms | https://deml.io/experiments/unity-webgl/6000.6.12f1-webgl2
-6000.5.11f1 | 3.61 MB | 114 ms | https://deml.io/experiments/unity-webgl/6000.5.11f1-webgl2
-6000.3.28f1 | 3.47 MB | 117 ms | https://deml.io/experiments/unity-webgl/6000.3.28f1-webgl2
-6000.2.15f1 | 3.40 MB | 115 ms | https://deml.io/experiments/unity-webgl/6000.2.15f1-webgl2
-6000.1.17f1 | 3.34 MB | 118 ms | https://deml.io/experiments/unity-webgl/6000.1.17f1-webgl2
-6000.0.74f1 | 3.35 MB | 114 ms | https://deml.io/experiments/unity-webgl/6000.0.74f1-webgl2
-2023.2.20f1 | 3.28 MB | 2139 ms* | https://deml.io/experiments/unity-webgl/2023.2.20f1-webgl2
-2023.1.20f1 | 3.20 MB | 2140 ms* | https://deml.io/experiments/unity-webgl/2023.1.20f1-webgl2
-2022.3.62f3 | 3.19 MB | 2141 ms* | https://deml.io/experiments/unity-webgl/2022.3.62f3-webgl2
-2022.2.18f1 | 3.11 MB | 2135 ms* | https://deml.io/experiments/unity-webgl/2022.2.18f1-webgl2
-2022.1.24f1 | 2.88 MB | 2136 ms* | https://deml.io/experiments/unity-webgl/2022.1.24f1-webgl2
-2021.3.45f2 | 2.84 MB | 2138 ms* | https://deml.io/experiments/unity-webgl/2021.3.45f2-webgl2
+6000.7.1f1 | 3.90 MB | 109 ms | https://deml.io/experiments/unity-webgl/6000.7.1f1-webgl2
+6000.6.12f1 | 3.75 MB | 110 ms | https://deml.io/experiments/unity-webgl/6000.6.12f1-webgl2
+6000.5.11f1 | 3.61 MB | 107 ms | https://deml.io/experiments/unity-webgl/6000.5.11f1-webgl2
+6000.3.28f1 | 3.47 MB | 110 ms | https://deml.io/experiments/unity-webgl/6000.3.28f1-webgl2
+6000.2.15f1 | 3.40 MB | 109 ms | https://deml.io/experiments/unity-webgl/6000.2.15f1-webgl2
+6000.1.17f1 | 3.34 MB | 113 ms | https://deml.io/experiments/unity-webgl/6000.1.17f1-webgl2
+6000.0.74f1 | 3.35 MB | 108 ms | https://deml.io/experiments/unity-webgl/6000.0.74f1-webgl2
+2023.2.20f1 | 3.28 MB | 110 ms | https://deml.io/experiments/unity-webgl/2023.2.20f1-webgl2
+2023.1.20f1 | 3.20 MB | 109 ms | https://deml.io/experiments/unity-webgl/2023.1.20f1-webgl2
+2022.3.62f3 | 3.19 MB | 109 ms | https://deml.io/experiments/unity-webgl/2022.3.62f3-webgl2
+2022.2.18f1 | 3.11 MB | 107 ms | https://deml.io/experiments/unity-webgl/2022.2.18f1-webgl2
+2022.1.24f1 | 2.88 MB | 106 ms | https://deml.io/experiments/unity-webgl/2022.1.24f1-webgl2
+2021.3.45f2 | 2.84 MB | 108 ms | https://deml.io/experiments/unity-webgl/2021.3.45f2-webgl2
 
 
 ### Built-in Renderpipeline WebGPU
 
-Version | Size | Startup time | Link
+Version | Size | Awake time | Link
 --- | --- | --- | ---
-6000.7.1f1 | 3.94 MB | 101 ms | https://deml.io/experiments/unity-webgl/6000.7.1f1-webgpu
-6000.6.12f1 | 3.81 MB | 100 ms | https://deml.io/experiments/unity-webgl/6000.6.12f1-webgpu
-6000.5.11f1 | 3.69 MB | 96 ms | https://deml.io/experiments/unity-webgl/6000.5.11f1-webgpu
-6000.3.28f1 | 3.55 MB | 93 ms | https://deml.io/experiments/unity-webgl/6000.3.28f1-webgpu
-6000.2.15f1 | 3.46 MB | 93 ms | https://deml.io/experiments/unity-webgl/6000.2.15f1-webgpu
-6000.1.17f1 | 3.39 MB | 82 ms | https://deml.io/experiments/unity-webgl/6000.1.17f1-webgpu
-6000.0.74f1 | 3.40 MB | 93 ms | https://deml.io/experiments/unity-webgl/6000.0.74f1-webgpu
+6000.7.1f1 | 3.94 MB | 89 ms | https://deml.io/experiments/unity-webgl/6000.7.1f1-webgpu
+6000.6.12f1 | 3.81 MB | 85 ms | https://deml.io/experiments/unity-webgl/6000.6.12f1-webgpu
+6000.5.11f1 | 3.69 MB | 82 ms | https://deml.io/experiments/unity-webgl/6000.5.11f1-webgpu
+6000.3.28f1 | 3.55 MB | 81 ms | https://deml.io/experiments/unity-webgl/6000.3.28f1-webgpu
+6000.2.15f1 | 3.46 MB | 81 ms | https://deml.io/experiments/unity-webgl/6000.2.15f1-webgpu
+6000.1.17f1 | 3.39 MB | 80 ms | https://deml.io/experiments/unity-webgl/6000.1.17f1-webgpu
+6000.0.74f1 | 3.40 MB | 80 ms | https://deml.io/experiments/unity-webgl/6000.0.74f1-webgpu
 
 
 ### Built-in Renderpipeline WebGL1
 
-Version | Size | Startup time | Link
+Version | Size | Awake time | Link
 --- | --- | --- | ---
 2022.3.62f3 | 3.17 MB | - | https://deml.io/experiments/unity-webgl/2022.3.62f3-webgl1
 2022.2.18f1 | 3.09 MB | - | https://deml.io/experiments/unity-webgl/2022.2.18f1-webgl1
@@ -78,60 +77,60 @@ Version | Size | Startup time | Link
 
 ### Built-in Renderpipeline Minimum size
 
-Version | Size | Startup time | Link
+Version | Size | Awake time | Link
 --- | --- | --- | ---
-6000.7.1f1 | 3.13 MB | 96 ms | https://deml.io/experiments/unity-webgl/6000.7.1f1-minsize-webgl2
-6000.6.12f1 | 3.55 MB | 105 ms | https://deml.io/experiments/unity-webgl/6000.6.12f1-minsize-webgl2
-6000.5.11f1 | 3.18 MB | 99 ms | https://deml.io/experiments/unity-webgl/6000.5.11f1-minsize-webgl2
-6000.3.28f1 | 3.07 MB | 101 ms | https://deml.io/experiments/unity-webgl/6000.3.28f1-minsize-webgl2
-6000.2.15f1 | 2.92 MB | 101 ms | https://deml.io/experiments/unity-webgl/6000.2.15f1-minsize-webgl2
-6000.1.17f1 | 2.86 MB | 99 ms | https://deml.io/experiments/unity-webgl/6000.1.17f1-minsize-webgl2
-6000.0.74f1 | 2.94 MB | 98 ms | https://deml.io/experiments/unity-webgl/6000.0.74f1-minsize-webgl2
-2023.2.20f1 | 2.89 MB | 2127 ms* | https://deml.io/experiments/unity-webgl/2023.2.20f1-minsize-webgl2
-2023.1.20f1 | 2.77 MB | 2132 ms* | https://deml.io/experiments/unity-webgl/2023.1.20f1-minsize-webgl2
-2022.3.62f3 | 2.74 MB | 2128 ms* | https://deml.io/experiments/unity-webgl/2022.3.62f3-minsize-webgl1
-2022.2.18f1 | 2.68 MB | 2128 ms* | https://deml.io/experiments/unity-webgl/2022.2.18f1-minsize-webgl1
-2022.1.24f1 | 2.64 MB | 2134 ms* | https://deml.io/experiments/unity-webgl/2022.1.24f1-minsize-webgl1
-2021.3.45f2 | 2.66 MB | 2137 ms* | https://deml.io/experiments/unity-webgl/2021.3.45f2-minsize-webgl1
+6000.7.1f1 | 3.13 MB | 91 ms | https://deml.io/experiments/unity-webgl/6000.7.1f1-minsize-webgl2
+6000.6.12f1 | 3.55 MB | 99 ms | https://deml.io/experiments/unity-webgl/6000.6.12f1-minsize-webgl2
+6000.5.11f1 | 3.18 MB | 93 ms | https://deml.io/experiments/unity-webgl/6000.5.11f1-minsize-webgl2
+6000.3.28f1 | 3.07 MB | 95 ms | https://deml.io/experiments/unity-webgl/6000.3.28f1-minsize-webgl2
+6000.2.15f1 | 2.92 MB | 95 ms | https://deml.io/experiments/unity-webgl/6000.2.15f1-minsize-webgl2
+6000.1.17f1 | 2.86 MB | 96 ms | https://deml.io/experiments/unity-webgl/6000.1.17f1-minsize-webgl2
+6000.0.74f1 | 2.94 MB | 93 ms | https://deml.io/experiments/unity-webgl/6000.0.74f1-minsize-webgl2
+2023.2.20f1 | 2.89 MB | 95 ms | https://deml.io/experiments/unity-webgl/2023.2.20f1-minsize-webgl2
+2023.1.20f1 | 2.77 MB | 101 ms | https://deml.io/experiments/unity-webgl/2023.1.20f1-minsize-webgl2
+2022.3.62f3 | 2.74 MB | 98 ms | https://deml.io/experiments/unity-webgl/2022.3.62f3-minsize-webgl1
+2022.2.18f1 | 2.68 MB | 98 ms | https://deml.io/experiments/unity-webgl/2022.2.18f1-minsize-webgl1
+2022.1.24f1 | 2.64 MB | 103 ms | https://deml.io/experiments/unity-webgl/2022.1.24f1-minsize-webgl1
+2021.3.45f2 | 2.66 MB | 107 ms | https://deml.io/experiments/unity-webgl/2021.3.45f2-minsize-webgl1
 
 
 ### URP WebGL2
 
-Version | Size | Startup time | Link
+Version | Size | Awake time | Link
 --- | --- | --- | ---
-6000.7.1f1 | 7.94 MB | 214 ms | https://deml.io/experiments/unity-webgl/6000.7.1f1-urp-webgl2
-6000.6.12f1 | 7.38 MB | 203 ms | https://deml.io/experiments/unity-webgl/6000.6.12f1-urp-webgl2
-6000.5.11f1 | 5.45 MB | 162 ms | https://deml.io/experiments/unity-webgl/6000.5.11f1-urp-webgl2
-6000.4.12f1 | 8.36 MB | 241 ms | https://deml.io/experiments/unity-webgl/6000.4.12f1-urp-webgl2
-6000.3.28f1 | 8.26 MB | 236 ms | https://deml.io/experiments/unity-webgl/6000.3.28f1-urp-webgl2
-6000.2.15f1 | 8.13 MB | 246 ms | https://deml.io/experiments/unity-webgl/6000.2.15f1-urp-webgl2
-6000.1.17f1 | 7.97 MB | 259 ms | https://deml.io/experiments/unity-webgl/6000.1.17f1-urp-webgl2
-6000.0.74f1 | 7.95 MB | 240 ms | https://deml.io/experiments/unity-webgl/6000.0.74f1-urp-webgl2
-2023.2.20f1 | 6.88 MB | 2257 ms* | https://deml.io/experiments/unity-webgl/2023.2.20f1-urp-webgl2
-2023.1.20f1 | 6.29 MB | 2232 ms* | https://deml.io/experiments/unity-webgl/2023.1.20f1-urp-webgl2
-2022.3.62f3 | 5.99 MB | 2200 ms* | https://deml.io/experiments/unity-webgl/2022.3.62f3-urp-webgl2
-2022.2.18f1 | 7.27 MB | 2224 ms* | https://deml.io/experiments/unity-webgl/2022.2.18f1-urp-webgl2
-2022.1.24f1 | 6.51 MB | 2219 ms* | https://deml.io/experiments/unity-webgl/2022.1.24f1-urp-webgl2
-2021.3.45f2 | 6.36 MB | 2234 ms* | https://deml.io/experiments/unity-webgl/2021.3.45f2-urp-webgl2
+6000.7.1f1 | 7.94 MB | 207 ms | https://deml.io/experiments/unity-webgl/6000.7.1f1-urp-webgl2
+6000.6.12f1 | 7.38 MB | 196 ms | https://deml.io/experiments/unity-webgl/6000.6.12f1-urp-webgl2
+6000.5.11f1 | 5.45 MB | 156 ms | https://deml.io/experiments/unity-webgl/6000.5.11f1-urp-webgl2
+6000.4.12f1 | 8.36 MB | 234 ms | https://deml.io/experiments/unity-webgl/6000.4.12f1-urp-webgl2
+6000.3.28f1 | 8.26 MB | 229 ms | https://deml.io/experiments/unity-webgl/6000.3.28f1-urp-webgl2
+6000.2.15f1 | 8.13 MB | 242 ms | https://deml.io/experiments/unity-webgl/6000.2.15f1-urp-webgl2
+6000.1.17f1 | 7.97 MB | 258 ms | https://deml.io/experiments/unity-webgl/6000.1.17f1-urp-webgl2
+6000.0.74f1 | 7.95 MB | 233 ms | https://deml.io/experiments/unity-webgl/6000.0.74f1-urp-webgl2
+2023.2.20f1 | 6.88 MB | 224 ms | https://deml.io/experiments/unity-webgl/2023.2.20f1-urp-webgl2
+2023.1.20f1 | 6.29 MB | 198 ms | https://deml.io/experiments/unity-webgl/2023.1.20f1-urp-webgl2
+2022.3.62f3 | 5.99 MB | 171 ms | https://deml.io/experiments/unity-webgl/2022.3.62f3-urp-webgl2
+2022.2.18f1 | 7.27 MB | 194 ms | https://deml.io/experiments/unity-webgl/2022.2.18f1-urp-webgl2
+2022.1.24f1 | 6.51 MB | 190 ms | https://deml.io/experiments/unity-webgl/2022.1.24f1-urp-webgl2
+2021.3.45f2 | 6.36 MB | 201 ms | https://deml.io/experiments/unity-webgl/2021.3.45f2-urp-webgl2
 
 
 ### URP WebGPU
 
-Version | Size | Startup time | Link
+Version | Size | Awake time | Link
 --- | --- | --- | ---
-6000.7.1f1 | 7.84 MB | 197 ms | https://deml.io/experiments/unity-webgl/6000.7.1f1-urp-webgpu
-6000.6.12f1 | 7.36 MB | 188 ms | https://deml.io/experiments/unity-webgl/6000.6.12f1-urp-webgpu
-6000.5.11f1 | 5.51 MB | 153 ms | https://deml.io/experiments/unity-webgl/6000.5.11f1-urp-webgpu
-6000.4.12f1 | 8.38 MB | 220 ms | https://deml.io/experiments/unity-webgl/6000.4.12f1-urp-webgpu
-6000.3.28f1 | 8.16 MB | 216 ms | https://deml.io/experiments/unity-webgl/6000.3.28f1-urp-webgpu
-6000.2.15f1 | 8.05 MB | 223 ms | https://deml.io/experiments/unity-webgl/6000.2.15f1-urp-webgpu
-6000.1.17f1 | 7.86 MB | 226 ms | https://deml.io/experiments/unity-webgl/6000.1.17f1-urp-webgpu
-6000.0.74f1 | 7.85 MB | 216 ms | https://deml.io/experiments/unity-webgl/6000.0.74f1-urp-webgpu
+6000.7.1f1 | 7.84 MB | 191 ms | https://deml.io/experiments/unity-webgl/6000.7.1f1-urp-webgpu
+6000.6.12f1 | 7.36 MB | 181 ms | https://deml.io/experiments/unity-webgl/6000.6.12f1-urp-webgpu
+6000.5.11f1 | 5.51 MB | 146 ms | https://deml.io/experiments/unity-webgl/6000.5.11f1-urp-webgpu
+6000.4.12f1 | 8.38 MB | 213 ms | https://deml.io/experiments/unity-webgl/6000.4.12f1-urp-webgpu
+6000.3.28f1 | 8.16 MB | 209 ms | https://deml.io/experiments/unity-webgl/6000.3.28f1-urp-webgpu
+6000.2.15f1 | 8.05 MB | 216 ms | https://deml.io/experiments/unity-webgl/6000.2.15f1-urp-webgpu
+6000.1.17f1 | 7.86 MB | 221 ms | https://deml.io/experiments/unity-webgl/6000.1.17f1-urp-webgpu
+6000.0.74f1 | 7.85 MB | 209 ms | https://deml.io/experiments/unity-webgl/6000.0.74f1-urp-webgpu
 
 
 ### URP WebGL1
 
-Version | Size | Startup time | Link
+Version | Size | Awake time | Link
 --- | --- | --- | ---
 2022.3.62f3 | 5.93 MB | - | https://deml.io/experiments/unity-webgl/2022.3.62f3-urp-webgl1
 2022.2.18f1 | 7.13 MB | - | https://deml.io/experiments/unity-webgl/2022.2.18f1-urp-webgl1
@@ -141,22 +140,22 @@ Version | Size | Startup time | Link
 
 ### URP Minimum Size
 
-Version | Size | Startup time | Link
+Version | Size | Awake time | Link
 --- | --- | --- | ---
-6000.7.1f1 | 5.81 MB | 162 ms | https://deml.io/experiments/unity-webgl/6000.7.1f1-urp-minsize-webgl2
-6000.6.12f1 | 6.27 MB | 160 ms | https://deml.io/experiments/unity-webgl/6000.6.12f1-urp-minsize-webgl2
-6000.5.11f1 | 4.45 MB | 132 ms | https://deml.io/experiments/unity-webgl/6000.5.11f1-urp-minsize-webgl2
-6000.4.12f1 | 6.51 MB | 190 ms | https://deml.io/experiments/unity-webgl/6000.4.12f1-urp-minsize-webgl2
-6000.3.28f1 | 6.34 MB | 178 ms | https://deml.io/experiments/unity-webgl/6000.3.28f1-urp-minsize-webgl2
-6000.2.15f1 | 6.24 MB | 189 ms | https://deml.io/experiments/unity-webgl/6000.2.15f1-urp-minsize-webgl2
-6000.1.17f1 | 5.64 MB | 177 ms | https://deml.io/experiments/unity-webgl/6000.1.17f1-urp-minsize-webgl2
-6000.0.74f1 | 6.12 MB | 180 ms | https://deml.io/experiments/unity-webgl/6000.0.74f1-urp-minsize-webgl2
-2023.2.20f1 | 5.33 MB | 2194 ms* | https://deml.io/experiments/unity-webgl/2023.2.20f1-urp-minsize-webgl2
-2023.1.20f1 | 4.88 MB | 2194 ms* | https://deml.io/experiments/unity-webgl/2023.1.20f1-urp-minsize-webgl2
-2022.3.62f3 | 4.69 MB | 2165 ms* | https://deml.io/experiments/unity-webgl/2022.3.62f3-urp-minsize-webgl1
+6000.7.1f1 | 5.81 MB | 156 ms | https://deml.io/experiments/unity-webgl/6000.7.1f1-urp-minsize-webgl2
+6000.6.12f1 | 6.27 MB | 154 ms | https://deml.io/experiments/unity-webgl/6000.6.12f1-urp-minsize-webgl2
+6000.5.11f1 | 4.45 MB | 127 ms | https://deml.io/experiments/unity-webgl/6000.5.11f1-urp-minsize-webgl2
+6000.4.12f1 | 6.51 MB | 184 ms | https://deml.io/experiments/unity-webgl/6000.4.12f1-urp-minsize-webgl2
+6000.3.28f1 | 6.34 MB | 172 ms | https://deml.io/experiments/unity-webgl/6000.3.28f1-urp-minsize-webgl2
+6000.2.15f1 | 6.24 MB | 182 ms | https://deml.io/experiments/unity-webgl/6000.2.15f1-urp-minsize-webgl2
+6000.1.17f1 | 5.64 MB | 173 ms | https://deml.io/experiments/unity-webgl/6000.1.17f1-urp-minsize-webgl2
+6000.0.74f1 | 6.12 MB | 174 ms | https://deml.io/experiments/unity-webgl/6000.0.74f1-urp-minsize-webgl2
+2023.2.20f1 | 5.33 MB | 161 ms | https://deml.io/experiments/unity-webgl/2023.2.20f1-urp-minsize-webgl2
+2023.1.20f1 | 4.88 MB | 162 ms | https://deml.io/experiments/unity-webgl/2023.1.20f1-urp-minsize-webgl2
+2022.3.62f3 | 4.69 MB | 135 ms | https://deml.io/experiments/unity-webgl/2022.3.62f3-urp-minsize-webgl1
 2022.2.18f1 | 5.92 MB | - | https://deml.io/experiments/unity-webgl/2022.2.18f1-urp-minsize-webgl1
 2022.1.24f1 | 5.71 MB | - | https://deml.io/experiments/unity-webgl/2022.1.24f1-urp-minsize-webgl1
-2021.3.45f2 | 5.93 MB | 2211 ms* | https://deml.io/experiments/unity-webgl/2021.3.45f2-urp-minsize-webgl1
+2021.3.45f2 | 5.93 MB | 179 ms | https://deml.io/experiments/unity-webgl/2021.3.45f2-urp-minsize-webgl1
 
 
 ## Notes
