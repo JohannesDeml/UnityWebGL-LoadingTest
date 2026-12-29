@@ -187,64 +187,17 @@ jobs:
           draft: true
 
 
-  benchmark:
-    name: Measure loading time ⏱
-    needs: [ variables, buildProject ]
-    # The tracker needs the info panel of the Develop template, which minsize builds don't have
-    if: ${{ !contains(needs.variables.outputs.TAG, 'minsize') && !contains(needs.variables.outputs.TAG, 'debug') && (contains(needs.variables.outputs.TAG, 'webgl2') || contains(needs.variables.outputs.TAG, 'webgpu')) }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          name: ${{ needs.variables.outputs.BUILD_NAME }}
-          path: build
-
-      - name: Run loading tracker
-        id: tracker
-        uses: JohannesDeml/SeleniumLoadingTracker@main
-        with:
-          title: ${{ needs.variables.outputs.TAG }}
-          artifact-path: build/${{ needs.variables.outputs.BUILD_NAME }}
-          graphics-api: ${{ contains(needs.variables.outputs.TAG, 'webgl2') && 'webgl2' || 'webgpu' }}
-          measurement-runs: 20
-
-      - name: Add build information to results
-        run: |
-          jq --arg tag "$TAG" --arg unityVersion "$UNITY_VERSION" --arg commit "$GITHUB_SHA" \
-            '{Tag: $tag, UnityVersion: $unityVersion, Commit: $commit} + .' "$RESULTS_PATH" > "$RUNNER_TEMP/benchmark-results.json"
-        env:
-          TAG: ${{ needs.variables.outputs.TAG }}
-          UNITY_VERSION: ${{ needs.variables.outputs.UNITY_VERSION }}
-          RESULTS_PATH: ${{ steps.tracker.outputs.results-path }}
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: benchmark-${{ needs.variables.outputs.BUILD_NAME }}
-          path: ${{ runner.temp }}/benchmark-results.json
-          if-no-files-found: error
-
   deployOnServer:
     name: Deploy on server 🚀
-    needs: [ variables, buildProject, benchmark ]
-    # Deploy even if the benchmark failed or was skipped
+    needs: [ variables, buildProject ]
     # Guarded by username, you will need to remove or replace the line for your fork
-    if: ${{ !cancelled() && needs.buildProject.result == 'success' && github.repository_owner == 'JohannesDeml' }}
+    if: ${{ github.repository_owner == 'JohannesDeml' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v8
         with:
           name: ${{ needs.variables.outputs.BUILD_NAME }}
           path: build
-
-      - name: Add benchmark results to metadata
-        if: ${{ needs.benchmark.result == 'success' }}
-        # Missing results should never block the deployment
-        continue-on-error: true
-        uses: actions/download-artifact@v8
-        with:
-          name: benchmark-${{ needs.variables.outputs.BUILD_NAME }}
-          path: build/${{ needs.variables.outputs.BUILD_NAME }}/metadata
 
       - name: Display structure of root files
         run: ls -R
